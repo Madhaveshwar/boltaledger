@@ -1,0 +1,13 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests/.artifacts
+backend/data/*.db*
+backend/data/.jwt_secret
+backend/.env
+.env
+frontend/dist
+*.zip

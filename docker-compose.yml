@@ -1,0 +1,23 @@
+# docker compose up --build   ->  http://localhost:8000
+# Works with no .env file and no secret keys (demo mode, built-in rules, Telugu/Hindi server speech if the host has internet).
+# Optional: create a .env next to this file (see .env.example) to add GEMINI_API_KEY / OPENAI_API_KEY / BOLTA_JWT_SECRET.
+services:
+  boltaledger:
+    build: .
+    image: boltaledger:latest
+    ports:
+      - "8000:8000"
+    environment:
+      BOLTA_DEMO_MODE: "${BOLTA_DEMO_MODE:-true}"
+      BOLTA_JWT_SECRET: "${BOLTA_JWT_SECRET:-}"      # empty = generated once and kept in the data volume
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      WHISPER_MODEL: "${WHISPER_MODEL:-whisper-1}"
+      BOLTA_TTS: "${BOLTA_TTS:-auto}"
+      BOLTA_TZ_OFFSET_MIN: "${BOLTA_TZ_OFFSET_MIN:-330}"
+    volumes:
+      - boltaledger-data:/data      # SQLite database + generated secret survive restarts
+    restart: unless-stopped
+volumes:
+  boltaledger-data:

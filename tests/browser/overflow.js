@@ -1,0 +1,4 @@
+const { chromium } = require('playwright'); const U=(process.env.BASE_URL||'http://localhost:8000');
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext(); await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r=>r.abort()); const p=await ctx.newPage();
+ const res=[]; for (const w of [320,360,390]) { await p.setViewportSize({width:w,height:800}); await p.goto(U+'/signin'); if(w===320){await p.click('text=Try the demo account'); await p.waitForURL(/\/app$/);} for (const r of ['/','/app','/app/voice','/app/customers','/app/customers/1','/app/transactions','/app/payments','/app/reports','/app/settings']) { await p.goto(U+r); await p.waitForTimeout(500); const sw=await p.evaluate(()=>document.documentElement.scrollWidth); if(sw>w+1) res.push(w+' '+r+' '+sw); } }
+ console.log(res.length?'OVERFLOW '+res.join(', '):'PASS no overflow at 320/360/390 on 9 routes (signed in)'); await b.close(); })();

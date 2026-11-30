@@ -1,0 +1,1 @@
+{ "name": "boltaledger-browser-tests", "private": true, "description": "Playwright browser tests. Run `npm install` here, then `npx playwright install chromium` once.", "devDependencies": { "playwright": "^1.48.0" } }

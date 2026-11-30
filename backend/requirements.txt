@@ -1,0 +1,11 @@
+starlette>=0.40
+uvicorn>=0.30
+pydantic>=2.6
+PyJWT>=2.8
+requests>=2.31
+python-multipart>=0.0.9
+edge-tts>=6.1      # optional: server Telugu/Hindi speech fallback (needs internet from the server)
+gTTS>=2.5          # optional: second speech fallback
+httpx>=0.27        # only needed to run the test-suite (Starlette TestClient)
+pytest>=8
+python-dotenv>=1.0 # optional: loads backend/.env
